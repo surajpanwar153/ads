@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Intora Lab – AI COO for Growing Companies</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+h1 { color: #38bdf8; }
+button {
+  padding: 14px 24px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.card {
+  background: #020617;
+  margin: 20px auto;
+  max-width: 700px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(56,189,248,0.25);
+}
+input {
+  padding: 12px;
+  width: 80%;
+  border-radius: 8px;
+  border: none;
+  margin: 10px 0;
+}
+footer {
+  opacity: 0.5;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <h1>Your AI COO for Enterprise Operations</h1>
+  <p>Automate HR, payroll, performance & compliance with one intelligent system.</p>
+  <button onclick="scrollToForm()">See Demo</button>
+</section>
+
+<section class="card">
+  <h2>Why Companies Use Intora Lab</h2>
+  <p>• Reduce HR admin cost by up to 30%</p>
+  <p>• Eliminate manual payroll & follow-ups</p>
+  <p>• Get real-time operational insights</p>
+</section>
+
+<section class="card" id="form">
+  <h2>Get Early Access</h2>
+  <p>Leave your email. We’ll show you the AI COO.</p>
+  <input id="email" placeholder="Work Email">
+  <br>
+  <button onclick="submitLead()">Request Demo</button>
+  <p id="msg"></p>
+</section>
+
+<footer>
+  © 2026 Intora Lab
+</footer>
+
+<script>
+function scrollToForm() {
+  document.getElementById("form").scrollIntoView({ behavior: "smooth" });
+}
+
+function submitLead() {
+  const email = document.getElementById("email").value;
+  if (!email.includes("@")) {
+    document.getElementById("msg").innerText = "Enter valid email";
+    return;
+  }
+  localStorage.setItem("intora_lead", email);
+  document.getElementById("msg").innerText =
+    "Thanks! We’ll contact you shortly.";
+}
+</script>
+
+</body>
+</html>
